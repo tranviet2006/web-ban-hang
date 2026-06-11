@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 PREMIUM AURORA TECH STORE 2026 🌸</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            --secondary-gradient: linear-gradient(135deg, #8ec5fc 0%, #e0c3fc 100%);
+            --accent-mint: #a8ff78;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-dark: #2c3e50;
+            --text-light: #fff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', sans-serif; }
+        
+        body { 
+            background: linear-gradient(125deg, #fef7f7 0%, #f1f4f9 40%, #e1e9ff 70%, #f6efff 100%);
+            background-size: 400% 400%;
+            animation: auroraBackground 15s ease infinite;
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            position: relative;
+        }
+
+        @keyframes auroraBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #login-gateway {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: inherit;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 32px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 30px 60px rgba(142, 197, 252, 0.25);
+            text-align: center;
+            animation: smoothFade 0.8s ease;
+        }
+
+        .login-card h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff6b8b, #a044ff);
+            -webkit-background-clip: text;
+             background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gateway-tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.04);
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        .gateway-tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            color: #64748b;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .gateway-tab-btn.active {
+            background: #ffffff;
+            color: #2c3e50;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .gateway-form { display: none; }
+        .gateway-form.active { display: block; }
+
+        #app-layout {
+            display: none; 
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        .sidebar { 
+            width: 290px; 
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-right: 1px solid var(--glass-border);
+            padding: 40px 24px; 
+            flex-shrink: 0; 
+            display: flex; 
+            flex-direction: column;
+            box-shadow: 4px 0 30px rgba(142, 197, 252, 0.15);
+            z-index: 10;
+        }
+        
+        .sidebar h2 { 
+            text-align: center; 
+            font-size: 18px; 
+            font-weight: 800;
+            background: linear-gradient(90deg, #ff6b8b, #a044ff);
+            -webkit-background-clip: text;
+             background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+        }
+
+        .nav-btn { 
+            width: 100%; 
+            padding: 14px 20px; 
+            margin-bottom: 10px; 
+            background: rgba(255, 255, 255, 0.5); 
+            border: 1px solid rgba(255,255,255,0.6); 
+            color: #576574; 
+            text-align: left; 
+            cursor: pointer; 
+            border-radius: 16px; 
+            font-size: 14px; 
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        
+        .nav-btn:hover, .nav-btn.active { 
+            color: #fff;
+            background: linear-gradient(135deg, #a188f8 0%, #ff8da1 100%);
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(161, 136, 248, 0.3);
+            transform: scale(1.02);
+        }
+        
+        .admin-only { display: none; }
+
+        .auth-profile-box {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: auto;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+        }
+        
+        .main-content { flex: 1; padding: 50px; overflow-y: auto; height: 100vh; }
+        .tab-panel { display: none; animation: smoothFade 0.6s ease; }
+        .tab-panel.active { display: block; }
+        
+        @keyframes smoothFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h3 { 
+            margin-bottom: 30px; font-size: 24px; font-weight: 800; color: #2c3e50;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .form-group { 
+            display: flex; gap: 15px; margin-bottom: 35px; flex-wrap: wrap; 
+            background: var(--glass-bg); padding: 20px; border-radius: 20px; 
+            border: 1px solid var(--glass-border); backdrop-filter: blur(10px);
+        }
+        
+        input, select, textarea { 
+            padding: 14px 18px; background: rgba(255,255,255,0.9); border: 1px solid rgba(0,0,0,0.05); 
+            border-radius: 14px; color: var(--text-dark); font-weight: 500; flex: 1; min-width: 200px; outline: none; transition: 0.3s;
+        }
+        input:focus, select:focus, textarea:focus { border-color: #a188f8; box-shadow: 0 0 12px rgba(161,136,248,0.15); }
+        textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+
+        button { 
+            padding: 14px 28px; border: none; border-radius: 14px; cursor: pointer; 
+            font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: inline-flex; align-items: center; justify-content: center;
+        }
+        .btn-gateway { background: linear-gradient(135deg, #a188f8 0%, #ff8da1 100%); color: white; width: 100%; margin-top: 10px; box-shadow: 0 10px 20px rgba(161,136,248,0.25); }
+        .btn-guest { background: rgba(255, 255, 255, 0.8); color: #576574; width: 100%; margin-top: 10px; border: 1px solid rgba(0,0,0,0.05); }
+        .btn-add { background: linear-gradient(135deg, #81ecec 0%, #74b9ff 100%); color: white; }
+        .btn-delete { background: linear-gradient(135deg, #ff7675 0%, #d63031 100%); color: white; }
+        .btn-edit { background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%); color: #2c3e50; }
+        .btn-info { background: linear-gradient(135deg, #a188f8 0%, #e0c3fc 100%); color: white; }
+        .btn-qty { padding: 5px 12px; background: rgba(0,0,0,0.04); color: #2c3e50; border-radius: 8px; }
+
+        .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .shop-card { 
+            background: var(--glass-bg); border-radius: 24px; padding: 20px; 
+            border: 1px solid var(--glass-border); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; flex-direction: column; justify-content: space-between; height: 410px; 
+        }
+        .shop-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(161, 136, 248, 0.12); }
+        .shop-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 18px; margin-bottom: 18px; background-color: #f1f5f9; cursor: pointer; }
+        .shop-card h4 { font-size: 15px; font-weight: 700; color: #2c3e50; margin-bottom: 8px; height: 44px; overflow: hidden; cursor: pointer; }
+        .shop-card h4:hover { color: #a188f8; }
+        .shop-card .price { background: linear-gradient(90deg, #ff6b8b, #a044ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; font-size: 18px; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 35px; margin-bottom: 35px; }
+        .stat-card { background: var(--glass-bg); padding: 30px; border-radius: 24px; border: 1px solid var(--glass-border); border-left: 6px solid #a188f8; }
+        .stat-card.success { border-left-color: #55efc4; }
+        .stat-card.danger { border-left-color: #ff7675; }
+        .stat-card h5 { color: #7f8c8d; font-size: 12px; margin-bottom: 12px; text-transform: uppercase; }
+        .stat-card p { font-size: 26px; font-weight: 800; }
+
+        table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+        th { color: #7f8c8d; padding: 18px; font-weight: 700; font-size: 12px; text-align: left; }
+        td { background-color: rgba(255, 255, 255, 0.6); padding: 18px; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+        td:first-child { border-left: 1px solid var(--glass-border); border-top-left-radius: 16px; border-bottom-left-radius: 16px; }
+        td:last-child { border-right: 1px solid var(--glass-border); border-top-right-radius: 16px; border-bottom-right-radius: 16px; }
+        .prod-img { width: 55px; height: 55px; object-fit: cover; border-radius: 12px; background-color: #f1f5f9; }
+
+        .checkout-box { background: var(--glass-bg); padding: 35px; border-radius: 24px; border: 1px solid var(--glass-border); margin-top: 40px; }
+        .badge { padding: 6px 14px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+        .bg-admin { background-color: rgba(85,239,196,0.2); color: #00b894; }
+        .bg-user { background-color: rgba(116,185,255,0.2); color: #0984e3; }
+
+        .modal { 
+            display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; 
+            background: rgba(44, 62, 80, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            align-items: center; justify-content: center; 
+        }
+        .modal-content { 
+            background: #ffffff; padding: 40px; border-radius: 28px; width: 92%; max-width: 850px; 
+            max-height: 85vh; overflow-y: auto; box-shadow: 0 30px 70px rgba(0,0,0,0.15); position: relative; animation: smoothFade 0.4s ease;
+        }
+        .close-btn { position: absolute; top: 25px; right: 30px; font-size: 28px; cursor: pointer; color: #b2bec3; }
+        .close-btn:hover { color: #2c3e50; }
+
+        .invoice-header { text-align: center; margin-bottom: 30px; border-bottom: 2px dashed #edf2f7; padding-bottom: 20px; }
+        .invoice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 30px; background: #f8fafc; padding: 20px; border-radius: 18px; }
+        .invoice-col p { font-size: 14px; line-height: 1.8; color: #475569; }
+        .invoice-col strong { color: #1e293b; }
+
+        /* Style cho Chi tiết sản phẩm */
+        .product-detail-layout { display: flex; gap: 30px; flex-wrap: wrap; margin-top: 15px; }
+        .product-detail-img-box { flex: 1; min-width: 280px; text-align: center; }
+        .product-detail-img-box img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 20px; background-color: #f1f5f9; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .product-detail-info-box { flex: 1.2; min-width: 300px; display: flex; flex-direction: column; }
+        .product-detail-desc { background: #f8fafc; padding: 15px; border-radius: 14px; margin: 12px 0; font-size: 14px; line-height: 1.6; color: #475569; border: 1px solid #edf2f7; }
+        
+        /* Bộ chọn màu sắc dạng nút hình tròn/bầu dục tinh tế */
+        .color-selector-wrapper { margin: 15px 0 5px 0; }
+        .color-title { font-size: 14px; font-weight: 700; color: #475569; margin-bottom: 8px; }
+        .color-options { display: flex; gap: 10px; flex-wrap: wrap; }
+        .color-btn { 
+            padding: 8px 16px; border: 2px solid #e2e8f0; background: #fff; 
+            border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; 
+            transition: all 0.2s; color: #475569;
+        }
+        .color-btn.selected { 
+            border-color: #a188f8; background: #f0edff; color: #a188f8;
+            box-shadow: 0 4px 10px rgba(161, 136, 248, 0.15);
+        }
+
+        /* Bảng thông số kỹ thuật gọn gàng */
+        .specs-table { width: 100%; margin-top: 10px; border-collapse: collapse; border-spacing: 0; }
+        .specs-table td { padding: 10px 14px; font-size: 13px; border: none; border-bottom: 1px solid #f1f5f9; background: transparent; }
+        .specs-table tr:last-child td { border-bottom: none; }
+        .specs-table td.spec-name { font-weight: 700; color: #64748b; width: 35%; }
+        .specs-table td.spec-val { color: #1e293b; font-weight: 500; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="login-gateway">
+        <div class="login-card">
+            <h1>🌸 ANGEL AURORA</h1>
+            <div class="gateway-tabs">
+                <button id="tab-login-btn" class="gateway-tab-btn active" onclick="toggleGatewayForm('login')">Đăng Nhập</button>
+                <button id="tab-register-btn" class="gateway-tab-btn" onclick="toggleGatewayForm('register')">Đăng Ký</button>
+            </div>
+
+            <div id="form-login-wrapper" class="gateway-form active">
+                <input type="text" id="gt-user" placeholder="Tên đăng nhập..." style="width:100%; margin-bottom:12px;">
+                <input type="password" id="gt-pass" placeholder="Mật khẩu..." style="width:100%; margin-bottom:15px;">
+                <button class="btn-gateway" onclick="handleGatewayLogin()">ĐĂNG NHẬP</button>
+                <button class="btn-guest" onclick="enterAsGuest()">VÀO VỚI TƯ CÁCH KHÁCH VÃNG LAI</button>
+                <p style="margin-top: 20px; font-size: 11px; color:#a188f8; cursor:pointer; font-weight: 600;" onclick="autoFillAdmin()">💡 Click điền nhanh Admin mẫu</p>
+            </div>
+
+            <div id="form-register-wrapper" class="gateway-form">
+                <input type="text" id="reg-user" placeholder="Tên tài khoản..." style="width:100%; margin-bottom:12px;">
+                <input type="password" id="reg-pass" placeholder="Mật khẩu bảo mật..." style="width:100%; margin-bottom:12px;">
+                <input type="text" id="reg-name" placeholder="Họ và tên thật..." style="width:100%; margin-bottom:15px;">
+                <button class="btn-gateway" style="background: linear-gradient(135deg, #55efc4 0%, #0984e3 100%);" onclick="handleGatewayRegister()">TẠO TÀI KHOẢN MỚI</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-layout">
+        <div class="sidebar">
+            <div>
+                <h2>🌸 SYSTEM HUB</h2>
+                <button class="nav-btn active" id="btn-tab-shop" onclick="switchTab('tab-shop')">🛒 KHU MUA SẮM</button>
+                <button class="nav-btn" id="btn-tab-history" onclick="switchTab('tab-history')">📜 LỊCH SỬ ĐƠN HÀNG</button>
+                <button class="nav-btn" id="btn-tab-profile" onclick="switchTab('tab-profile')">⚙️ TÀI KHOẢN CỦA TÔI</button>
+                
+                <div class="admin-only" id="admin-menu">
+                    <button class="nav-btn" id="btn-tab-dashboard" onclick="switchTab('tab-dashboard')">📊 BẢNG THỐNG KÊ</button>
+                    <button class="nav-btn" id="btn-tab-products" onclick="switchTab('tab-products')">📦 KHO SẢN PHẨM</button>
+                    <button class="nav-btn" id="btn-tab-categories" onclick="switchTab('tab-categories')">🗂 DANH MỤC</button>
+                    <button class="nav-btn" id="btn-tab-orders" onclick="switchTab('tab-orders')">🧾 ĐƠN HÀNG HỆ THỐNG</button>
+                    <button class="nav-btn" id="btn-tab-vouchers" onclick="switchTab('tab-vouchers')">🎟 MÃ GIẢM GIÁ</button>
+                    <button class="nav-btn" id="btn-tab-users" onclick="switchTab('tab-users')">👥 QUẢN LÝ USER</button>
+                </div>
+            </div>
+
+            <div class="auth-profile-box">
+                <p id="profile-status-text" style="font-size: 13px; font-weight: 700; margin-bottom: 10px;"></p>
+                <button class="btn-delete" style="width:100%; padding:10px; font-size:12px; border-radius:12px;" onclick="handleLogOutSystem()">🔒 ĐĂNG XUẤT</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div id="tab-shop" class="tab-panel active">
+                <h3>THIẾT BỊ CÔNG NGHỆ CAO CẤP</h3>
+                <div class="form-group">
+                    <input type="text" id="search-shop" placeholder="🔍 Nhập từ khóa cần tìm kiếm dữ liệu..." oninput="dispatchGlobalSearch()">
+                    <select id="filter-cat-shop" onchange="renderShop()"><option value="">-- Lọc theo danh mục --</option></select>
+                    <button class="btn-delete" style="background: linear-gradient(135deg, #b2bec3, #636e72);" onclick="resetSystemMemory()">🔄 Nạp dữ liệu gốc</button>
+                </div>
+                <div class="shop-grid" id="shop-products-display"></div>
+
+                <h3 style="margin-top: 50px;">🛒 GIỎ HÀNG THỜI GIAN THỰC</h3>
+                <table>
+                    <thead><tr><th>Sản phẩm</th><th>Màu sắc</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th><th>Hành động</th></tr></thead>
+                    <tbody id="cart-table-body"></tbody>
+                </table>
+                <div class="form-group" style="max-width: 500px; margin-top: 20px;">
+                    <input type="text" id="coupon-input" placeholder="Mã giảm giá (GIAM200K, VIPCONGNGHE)...">
+                    <button class="btn-info" onclick="applyVoucher()">Áp dụng</button>
+                </div>
+                <div class="checkout-box">
+                    <h4 style="margin-bottom: 20px; font-size: 18px; font-weight:800;">THÔNG TIN ĐẶT HÀNG</h4>
+                    <div id="checkout-summary" style="margin-bottom: 25px; font-size: 15px; color:#576574; line-height: 1.8;"></div>
+                    <div class="form-group" style="box-shadow: none; padding: 0; background: transparent; border: none; gap:12px;">
+                        <input type="text" id="customer-name" placeholder="Họ tên người nhận">
+                        <input type="text" id="customer-phone" placeholder="Số điện thoại">
+                        <input type="text" id="customer-address" placeholder="Địa chỉ nhận hàng">
+                        
+                        <select id="customer-payment-method">
+                            <option value="Tiền mặt (COD)">💵 Thanh toán tiền mặt khi nhận hàng (COD)</option>
+                            <option value="Chuyển khoản QR">🏦 Chuyển khoản ngân hàng qua mã QR-Code</option>
+                            <option value="Ví điện tử">📱 Thanh toán qua Ví điện tử (Momo / Zalopay)</option>
+                        </select>
+                        
+                        <button class="btn-add" style="background: var(--primary-gradient); color:white;" onclick="processCheckout()">XÁC NHẬN ĐẶT HÀNG</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-history" class="tab-panel">
+                <h3>📜 LỊCH SỬ ĐƠN HÀNG CỦA BẠN</h3>
+                <div class="form-group">
+                    <input type="text" id="search-history" placeholder="🔍 Tìm kiếm theo mã đơn hàng hoặc tổng tiền..." oninput="renderUserHistory()">
+                </div>
+                <table>
+                    <thead><tr><th>STT</th><th>Mã Đơn Hàng</th><th>Thời Gian</th><th>Thành Tiền</th><th>Trạng Thái</th><th>Hành Động</th></tr></thead>
+                    <tbody id="history-table-body"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-profile" class="tab-panel">
+                <h3>⚙️ CẬP NHẬT THÔNG TIN TÀI KHOẢN</h3>
+                <div class="form-group" style="flex-direction: column; align-items: flex-start; max-width: 600px;">
+                    <label style="font-weight: 700; margin-bottom: -5px;">Họ tên hiển thị:</label>
+                    <input type="text" id="prof-name" style="width: 100%;">
+                    
+                    <label style="font-weight: 700; margin-bottom: -5px;">Số điện thoại mặc định:</label>
+                    <input type="text" id="prof-phone" style="width: 100%;">
+
+                    <label style="font-weight: 700; margin-bottom: -5px;">Địa chỉ nhận hàng mặc định:</label>
+                    <input type="text" id="prof-address" style="width: 100%;">
+
+                    <label style="font-weight: 700; margin-bottom: -5px; color: #ff7675;">Mật khẩu mới (Bỏ trống nếu không đổi):</label>
+                    <input type="password" id="prof-pass" style="width: 100%;">
+
+                    <button class="btn-add" onclick="updateProfile()" style="margin-top: 15px;">LƯU THÔNG TIN CẬP NHẬT</button>
+                </div>
+            </div>
+
+            <div id="tab-dashboard" class="tab-panel">
+                <h3>DASHBOARD ĐIỀU HÀNH KINH DOANH</h3>
+                <div class="stats-grid">
+                    <div class="stat-card success"><h5>DOANH THU THỰC TẾ (ĐÃ GIAO)</h5><p id="stat-revenue" style="color: #00b894;">0 đ</p></div>
+                    <div class="stat-card"><h5>ĐƠN HÀNG THÀNH CÔNG</h5><p id="stat-orders-success" style="color: #0984e3;">0</p></div>
+                    <div class="stat-card danger"><h5>ĐƠN HÀNG CHỜ XỬ LÝ</h5><p id="stat-orders-pending" style="color: #d63031;">0</p></div>
+                </div>
+            </div>
+            
+            <div id="tab-products" class="tab-panel">
+                <h3>QUẢN LÝ CƠ SỞ SẢN PHẨM</h3>
+                <div class="form-group" style="flex-direction: column; align-items: stretch;">
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <input type="text" id="search-products" placeholder="🔍 Tìm tên sản phẩm trong kho..." oninput="renderProducts()">
+                        <input type="text" id="prod-name" placeholder="Tên sản phẩm">
+                        <input type="number" id="prod-price" placeholder="Giá bán (đ)">
+                        <input type="number" id="prod-stock" placeholder="Số lượng nhập">
+                        <input type="text" id="prod-img" placeholder="URL ảnh sản phẩm">
+                        <select id="prod-cat"></select>
+                    </div>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <input type="text" id="prod-colors" placeholder="Danh sách màu sắc (Ví dụ: Titanium, Trắng, Đen, Gold)">
+                        <input type="text" id="prod-cpu" placeholder="Thông số CPU / Chip">
+                        <input type="text" id="prod-ram" placeholder="Thông số RAM / Bộ nhớ">
+                        <input type="text" id="prod-screen" placeholder="Thông số Màn hình / Loa">
+                    </div>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <textarea id="prod-desc" placeholder="Mô tả tóm tắt tính năng sản phẩm công nghệ này..."></textarea>
+                        <button class="btn-add" onclick="addProduct()" style="min-width: 150px;">Thêm mới</button>
+                    </div>
+                </div>
+                <table>
+                    <thead><tr><th>Hình ảnh</th><th>Tên sản phẩm</th><th>Danh mục</th><th>Đơn giá</th><th>Kho</th><th>Hành động</th></tr></thead>
+                    <tbody id="product-table-body"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-categories" class="tab-panel">
+                <h3>QUẢN LÝ DANH MỤC</h3>
+                <div class="form-group">
+                    <input type="text" id="search-categories" placeholder="🔍 Tìm tên hoặc mã danh mục..." oninput="renderCategories()">
+                    <input type="text" id="cat-name" placeholder="Tên danh mục mới...">
+                    <button class="btn-add" onclick="addCategory()">Tạo danh mục</button>
+                </div>
+                <table>
+                    <thead><tr><th>STT</th><th>Mã danh mục</th><th>Tên danh mục</th><th>Hành động</th></tr></thead>
+                    <tbody id="category-table-body"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-orders" class="tab-panel">
+                <h3>QUẢN LÝ ĐƠN HÀNG THƯƠNG MẠI</h3>
+                <div class="form-group">
+                    <input type="text" id="search-orders" placeholder="🔍 Tìm tên khách, mã đơn, sđt..." oninput="renderOrders()">
+                    <select id="filter-order-status" onchange="renderOrders()">
+                        <option value="">-- Tất cả trạng thái đơn hàng --</option>
+                        <option value="Chờ xử lý">Chờ xử lý</option>
+                        <option value="Đang giao">Đang giao</option>
+                        <option value="Đã giao">Đã giao</option>
+                    </select>
+                </div>
+                <table>
+                    <thead><tr><th>STT</th><th>Mã đơn hàng</th><th>Khách hàng</th><th>Thành tiền</th><th>Trạng thái</th><th>Hành động</th></tr></thead>
+                    <tbody id="order-table-body"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-vouchers" class="tab-panel">
+                <h3>QUẢN LÝ VOUCHER KHUYẾN MÃI</h3>
+                <div class="form-group">
+                    <input type="text" id="search-vouchers" placeholder="🔍 Tìm kiếm mã giảm giá..." oninput="renderVouchers()">
+                    <input type="text" id="v-code" placeholder="Mã (Ví dụ: GIAM200K)">
+                    <input type="number" id="v-discount" placeholder="Số tiền giảm (đ)">
+                    <button class="btn-add" onclick="addVoucher()">Phát hành mã</button>
+                </div>
+                <table>
+                    <thead><tr><th>STT</th><th>Mã Voucher</th><th>Khấu trừ</th><th>Hành động</th></tr></thead>
+                    <tbody id="voucher-table-body"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-users" class="tab-panel">
+                <h3>QUẢN LÝ PHÂN QUYỀN TÀI KHOẢN</h3>
+                <div class="form-group">
+                    <input type="text" id="search-users" placeholder="🔍 Tìm kiếm tài khoản, tên user..." oninput="renderUsers()">
+                    <input type="text" id="user-user" placeholder="Tên tài khoản">
+                    <input type="password" id="user-pass" placeholder="Mật khẩu">
+                    <input type="text" id="user-name" placeholder="Họ tên thật">
+                    <select id="user-role">
+                        <option value="User">Khách hàng (User)</option>
+                        <option value="Admin">Hệ điều hành Admin</option>
+                    </select>
+                    <button class="btn-add" onclick="addUser()">Cấp tài khoản</button>
+                </div>
+                <table>
+                    <thead><tr><th>STT</th><th>Tên tài khoản</th><th>Họ và tên</th><th>Quyền hạn</th><th>Hành động</th></tr></thead>
+                    <tbody id="user-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="detail-modal" class="modal">
+        <div class="modal-content" id="modal-main-content">
+            </div>
+    </div>
+
+    <script>
+        const StorageKey = {
+            Products: 'cyber_products_v5',
+            Categories: 'cyber_categories_v5',
+            Orders: 'cyber_orders_v5',
+            Users: 'cyber_users_v5',
+            Vouchers: 'cyber_vouchers_v5',
+            GuestOrders: 'cyber_guest_orders_v5'
+        };
+
+        let globalCart = [];
+        let appliedVoucher = null;
+        let loggedUser = null;
+        let activeTabId = 'tab-shop';
+        let currentSelectedColor = ''; // Lưu màu sắc đang chọn tạm thời trong modal chi tiết
+
+        function dispatchGlobalSearch() {
+            const query = document.getElementById('search-shop').value.toLowerCase().trim();
+            
+            if (activeTabId === 'tab-shop') {
+                renderShop();
+            } else if (activeTabId === 'tab-products') {
+                document.getElementById('search-products').value = query;
+                renderProducts();
+            } else if (activeTabId === 'tab-categories') {
+                document.getElementById('search-categories').value = query;
+                renderCategories();
+            } else if (activeTabId === 'tab-orders') {
+                document.getElementById('search-orders').value = query;
+                renderOrders();
+            } else if (activeTabId === 'tab-vouchers') {
+                document.getElementById('search-vouchers').value = query;
+                renderVouchers();
+            } else if (activeTabId === 'tab-users') {
+                document.getElementById('search-users').value = query;
+                renderUsers();
+            } else if (activeTabId === 'tab-history') {
+                document.getElementById('search-history').value = query;
+                renderUserHistory();
+            }
+        }
+
+        function toggleGatewayForm(type) {
+            document.querySelectorAll('.gateway-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.gateway-form').forEach(form => form.classList.remove('active'));
+            if (type === 'login') {
+                document.getElementById('tab-login-btn').classList.add('active');
+                document.getElementById('form-login-wrapper').classList.add('active');
+            } else {
+                document.getElementById('tab-register-btn').classList.add('active');
+                document.getElementById('form-register-wrapper').classList.add('active');
+            }
+        }
+
+        function autoFillAdmin() {
+            document.getElementById('gt-user').value = 'admin';
+            document.getElementById('gt-pass').value = '1';
+        }
+
+        function handleGatewayRegister() {
+            const userInp = document.getElementById('reg-user').value.trim();
+            const passInp = document.getElementById('reg-pass').value.trim();
+            const nameInp = document.getElementById('reg-name').value.trim();
+
+            if (!userInp || !passInp || !nameInp) return alert("Vui lòng điền đầy đủ thông tin!");
+            let users = JSON.parse(localStorage.getItem(StorageKey.Users)) || [];
+            if (users.some(u => u.username.toLowerCase() === userInp.toLowerCase())) return alert("Tên tài khoản này đã tồn tại!");
+
+            users.push({ username: userInp, password: passInp, fullName: nameInp, role: 'User', phone: '', address: '' });
+            localStorage.setItem(StorageKey.Users, JSON.stringify(users));
+            alert("🎉 Đăng ký thành công! Hãy đăng nhập ngay.");
+            toggleGatewayForm('login');
+            renderUsers();
+        }
+
+        function handleGatewayLogin() {
+            const userInp = document.getElementById('gt-user').value.trim();
+            const passInp = document.getElementById('gt-pass').value.trim();
+            const users = JSON.parse(localStorage.getItem(StorageKey.Users)) || [];
+            const found = users.find(u => u.username === userInp && u.password === passInp);
+
+            if (found) {
+                loggedUser = found; globalCart = []; appliedVoucher = null;
+                
+                document.getElementById('login-gateway').style.display = 'none';
+                document.getElementById('app-layout').style.display = 'flex';
+                
+                document.getElementById('customer-name').value = found.fullName;
+                document.getElementById('customer-phone').value = found.phone || '';
+                document.getElementById('customer-address').value = found.address || '';
+
+                document.getElementById('prof-name').value = found.fullName;
+                document.getElementById('prof-phone').value = found.phone || '';
+                document.getElementById('prof-address').value = found.address || '';
+                document.getElementById('prof-pass').value = '';
+
+                if (found.role === 'Admin') {
+                    document.getElementById('admin-menu').style.display = 'block';
+                    document.getElementById('btn-tab-history').style.display = 'none';
+                    document.getElementById('btn-tab-profile').style.display = 'none';
+                    document.getElementById('profile-status-text').innerText = `😎 Admin: ${found.fullName}`;
+                    document.getElementById('profile-status-text').style.color = "#00b894";
+                } else {
+                    document.getElementById('admin-menu').style.display = 'none';
+                    document.getElementById('btn-tab-history').style.display = 'block';
+                    document.getElementById('btn-tab-profile').style.display = 'block';
+                    document.getElementById('profile-status-text').innerText = `👤 Member: ${found.fullName}`;
+                    document.getElementById('profile-status-text').style.color = "#0984e3";
+                }
+                renderUserHistory(); renderCart(); switchTab('tab-shop');
+            } else {
+                alert("Tài khoản hoặc mật khẩu không chính xác!");
+            }
+        }
+
+        function enterAsGuest() {
+            loggedUser = { username: "guest", fullName: "Khách Vãng Lai", role: "Guest" };
+            globalCart = []; appliedVoucher = null;
+            document.getElementById('login-gateway').style.display = 'none';
+            document.getElementById('app-layout').style.display = 'flex';
+            document.getElementById('admin-menu').style.display = 'none'; 
+            document.getElementById('btn-tab-history').style.display = 'block';
+            document.getElementById('btn-tab-profile').style.display = 'none';
+            
+            document.getElementById('profile-status-text').innerText = `👤 Khách mua sắm`;
+            document.getElementById('profile-status-text').style.color = "#7f8c8d";
+            document.getElementById('customer-name').value = '';
+            document.getElementById('customer-phone').value = '';
+            document.getElementById('customer-address').value = '';
+            
+            renderUserHistory(); renderCart(); switchTab('tab-shop');
+        }
+
+        function updateProfile() {
+            if(!loggedUser || loggedUser.role === 'Guest') return;
+            let users = JSON.parse(localStorage.getItem(StorageKey.Users)) || [];
+            let u = users.find(user => user.username === loggedUser.username);
+            
+            if(u) {
+                const newName = document.getElementById('prof-name').value.trim();
+                const newPhone = document.getElementById('prof-phone').value.trim();
+                const newAddress = document.getElementById('prof-address').value.trim();
+                const newPass = document.getElementById('prof-pass').value.trim();
+
+                if(!newName) return alert("Họ tên không được để trống!");
+                
+                u.fullName = newName; u.phone = newPhone; u.address = newAddress;
+                if(newPass) u.password = newPass;
+
+                localStorage.setItem(StorageKey.Users, JSON.stringify(users));
+                loggedUser = u;
+                document.getElementById('profile-status-text').innerText = `👤 Member: ${u.fullName}`;
+                alert("✨ Cập nhật thông tin tài khoản thành công!");
+                renderUsers();
+            }
+        }
+
+        function handleLogOutSystem() {
+            loggedUser = null; globalCart = []; appliedVoucher = null;
+            renderCart();
+            document.getElementById('gt-user').value = ''; document.getElementById('gt-pass').value = '';
+            document.getElementById('app-layout').style.display = 'none';
+            document.getElementById('login-gateway').style.display = 'flex';
+            toggleGatewayForm('login');
+        }
+
+        function switchTab(tabId) {
+            activeTabId = tabId;
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById('search-shop').value = "";
+            if (document.getElementById('search-products')) document.getElementById('search-products').value = "";
+            if (document.getElementById('search-categories')) document.getElementById('search-categories').value = "";
+            if (document.getElementById('search-orders')) document.getElementById('search-orders').value = "";
+            if (document.getElementById('search-vouchers')) document.getElementById('search-vouchers').value = "";
+            if (document.getElementById('search-users')) document.getElementById('search-users').value = "";
+            if (document.getElementById('search-history')) document.getElementById('search-history').value = "";
+
+            document.getElementById(tabId).classList.add('active');
+            
+            const targetBtn = document.querySelector(`button[onclick="switchTab('${tabId}')"]`) || document.getElementById(`btn-${tabId}`);
+            if(targetBtn) targetBtn.classList.add('active');
+
+            renderShop(); renderProducts(); renderCategories(); renderOrders(); renderVouchers(); renderUsers(); renderUserHistory();
+        }
+
+        function initDefaultData() {
+            if (!localStorage.getItem(StorageKey.Categories)) {
+                localStorage.setItem(StorageKey.Categories, JSON.stringify([
+                    { id: "cat_1", name: "Điện thoại" },
+                    { id: "cat_2", name: "Laptop & Macbook" },
+                    { id: "cat_3", name: "Phụ kiện cao cấp" }
+                ]));
+            }
+            if (!localStorage.getItem(StorageKey.Products)) {
+                localStorage.setItem(StorageKey.Products, JSON.stringify([
+                    { id: "p_1", name: "iPhone 15 Pro Max 256GB", price: 29990000, stock: 15, image: "", catId: "cat_1", description: "Flagship hàng đầu từ Apple với khung Titanium siêu bền nhẹ.", colors: "Titan Tự Nhiên, Titan Xanh, Đen, Trắng", cpu: "Apple A17 Pro 3nm", ram: "8GB RAM - 256GB NVMe", screen: "6.7 inch Super Retina XDR OLED 120Hz" },
+                    { id: "p_2", name: "MacBook Pro M3 14-inch", price: 39990000, stock: 8, image: "", catId: "cat_2", description: "Máy tính xách tay tối thượng dành cho dân đồ họa chuyên nghiệp.", colors: "Space Gray, Silver", cpu: "Apple M3 Chip (8-Core CPU)", ram: "16GB Unified Memory - 512GB SSD", screen: "14.2 inch Liquid Retina XDR" },
+                    { id: "p_3", name: "Sony WH-1000XM5 Premium", price: 8490000, stock: 20, image: "", catId: "cat_3", description: "Tai nghe chống ồn chủ động (ANC) tốt nhất thế giới hiện nay.", colors: "Đen, Bạc Platinum", cpu: "Bộ xử lý tích hợp V1 / HD QN1", ram: "Không áp dụng", screen: "Driver 30mm Hi-Res Audio" },
+                    { id: "p_4", name: "Samsung Galaxy S24 Ultra 512GB", price: 31990000, stock: 12, image: "", catId: "cat_1", description: "Điện thoại tích hợp Trí tuệ nhân tạo Galaxy AI vượt bậc.", colors: "Xám Titan, Đen Titan, Vàng Titan", cpu: "Snapdragon 8 Gen 3 for Galaxy", ram: "12GB RAM - 512GB UFS 4.0", screen: "6.8 inch Dynamic AMOLED 2X QHD+" }
+                ]));
+            }
+            if (!localStorage.getItem(StorageKey.Users)) {
+                localStorage.setItem(StorageKey.Users, JSON.stringify([
+                    { username: 'admin', password: '1', fullName: 'Quản Trị Viên', role: 'Admin', phone: '', address: '' }
+                ]));
+            }
+            if (!localStorage.getItem(StorageKey.Orders)) localStorage.setItem(StorageKey.Orders, JSON.stringify([]));
+            if (!localStorage.getItem(StorageKey.GuestOrders)) localStorage.setItem(StorageKey.GuestOrders, JSON.stringify([]));
+            if (!localStorage.getItem(StorageKey.Vouchers)) {
+                localStorage.setItem(StorageKey.Vouchers, JSON.stringify([
+                    { code: 'GIAM200K', discount: 200000 },
+                    { code: 'VIPCONGNGHE', discount: 500000 }
+                ]));
+            }
+        }
+
+        function resetSystemMemory() {
+            if(confirm("Hành động này khôi phục toàn bộ hệ thống về trạng thái gốc. Đồng ý?")) {
+                localStorage.clear(); initDefaultData();
+                renderShop(); renderCart(); renderProducts(); renderCategories(); renderOrders(); renderVouchers(); renderUsers(); calculateDashboard();
+                renderUserHistory();
+                alert("Đã làm mới dữ liệu hệ thống!");
+            }
+        }
+
+        // --- SHOP & CART ENGINE ---
+        function renderShop() {
+            const products = JSON.parse(localStorage.getItem(StorageKey.Products)) || [];
+            const categories = JSON.parse(localStorage.getItem(StorageKey.Categories)) || [];
+            const grid = document.getElementById('shop-products-display');
+            const filterCat = document.getElementById('filter-cat-shop');
+            const currentFilter = filterCat.value;
+            
+            filterCat.innerHTML = '<option value="">-- Lọc theo danh mục --</option>' + 
+                categories.map(c => `<option value="${c.id}" ${c.id===currentFilter?'selected':''}>${c.name}</option>`).join('');
+
+            const searchQuery = document.getElementById('search-shop').value.toLowerCase().trim();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(searchQuery) && (currentFilter === "" || p.catId === currentFilter));
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="shop-card">
+                    <img src="${p.image || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect width=%22100%22 height=%22100%22 fill=%22%23f1f5f9%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-size=%2214%22 font-family=%22sans-serif%22>Chưa có ảnh</text></svg>'}" onclick="openProductDetail('${p.id}')">
+                    <div>
+                        <h4 onclick="openProductDetail('${p.id}')">${p.name}</h4>
+                        <p class="price">${p.price.toLocaleString('vi-VN')} đ</p>
+                        <p style="font-size:12px; color:#7f8c8d; margin-bottom:12px; font-weight:500;">Còn lại: ${p.stock} máy</p>
+                    </div>
+                    <button class="btn-add" style="width:100%; background: ${p.stock <= 0 ? '#b2bec3' : 'linear-gradient(135deg, #a188f8 0%, #ff8da1 100%)'}" onclick="openProductDetail('${p.id}')" ${p.stock <= 0 ? 'disabled' : ''}>
+                        ${p.stock > 0 ? 'Xem chi tiết & Mua' : 'Hết hàng'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // CHỨC NĂNG: XEM CHI TIẾT SẢN PHẨM & CHỌN MÀU SẮC & XEM THÔNG SỐ
+        function openProductDetail(prodId) {
+            const products = JSON.parse(localStorage.getItem(StorageKey.Products)) || [];
+            const categories = JSON.parse(localStorage.getItem(StorageKey.Categories)) || [];
+            const p = products.find(prod => prod.id === prodId);
+            if(!p) return;
+
+            const cat = categories.find(c => c.id === p.catId);
+            const modalContent = document.getElementById('modal-main-content');
+            const displayImg = p.image || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect width=%22100%22 height=%22100%22 fill=%22%23f1f5f9%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-size=%2214%22 font-family=%22sans-serif%22>Chưa có ảnh</text></svg>';
+
+            // Xử lý mảng màu sắc
+            let colorArray = [];
+            if(p.colors && p.colors.trim() !== "") {
+                colorArray = p.colors.split(',').map(c => c.trim());
+            } else {
+                colorArray = ["Màu Tiêu Chuẩn"];
+            }
+            currentSelectedColor = colorArray[0]; // Mặc định chọn màu đầu tiên
+
+            modalContent.innerHTML = `
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <h2 style="font-weight: 800; color: #1e293b; margin-bottom: 5px; border-bottom: 2px solid #edf2f7; padding-bottom: 15px;">🔍 THÔNG TIN CHI TIẾT SẢN PHẨM</h2>
+                <div class="product-detail-layout">
+                    <div class="product-detail-img-box">
+                        <img src="${displayImg}">
+                        
+                        <div style="margin-top: 20px; text-align: left;">
+                            <h4 style="font-size: 14px; font-weight: 800; color: #2c3e50; margin-bottom: 8px; border-bottom: 1px dashed #edf2f7; padding-bottom:4px;">📊 THÔNG SỐ KỸ THUẬT</h4>
+                            <table class="specs-table">
+                                <tr>
+                                    <td class="spec-name">Vi xử lý (CPU)</td>
+                                    <td class="spec-val">${p.cpu || 'Hãng Aurora Tech Core'}</td>
+                                </tr>
+                                <tr>
+                                    <td class="spec-name">RAM / SSD</td>
+                                    <td class="spec-val">${p.ram || 'Tiêu chuẩn cao cấp'}</td>
+                                </tr>
+                                <tr>
+                                    <td class="spec-name">Màn hình / Đồ họa</td>
+                                    <td class="spec-val">${p.screen || 'Retina Pro Ultra'}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="product-detail-info-box">
+                        <div>
+                            <h3 style="font-size:22px; font-weight:800; color:#1e293b; margin-bottom:5px;">${p.name}</h3>
+                            <p style="font-size:13px; color:#a188f8; font-weight:600; margin-bottom:15px;">Danh mục: ${cat ? cat.name : 'Chưa phân loại'}</p>
+                            <p style="font-size:24px; font-weight:800; color:#ff6b8b; margin-bottom:10px;">${p.price.toLocaleString('vi-VN')} đ</p>
+                            <p style="font-size:13px; font-weight:600; color:${p.stock > 0 ? '#00b894' : '#ff7675'}">Trạng thái kho: ${p.stock > 0 ? `Còn hàng (${p.stock} máy)` : 'Đã hết hàng'}</p>
+                            
+                            <div class="color-selector-wrapper">
+                                <p class="color-title">🎨 Chọn màu sắc sản phẩm:</p>
+                                <div class="color-options">
+                                    ${colorArray.map((color, idx) => `
+                                        <button class="color-btn ${idx === 0 ? 'selected' : ''}" onclick="selectColorInModal(this, '${color}')">
+                                            ${color}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="product-detail-desc">
+                                <strong>Mô tả tổng quan sản phẩm:</strong><br>
+                                ${p.description || 'Sản phẩm công nghệ cao cấp chính hãng, đang được hưởng đầy đủ các chính sách bảo hành 12 tháng từ nhà sản xuất Aurora Tech.'}
+                            </div>
+                        </div>
+                        
+                        <div style="display:flex; gap:10px; align-items:center; margin-top:auto; padding-top: 15px;">
+                            <button class="btn-add" style="flex:1; padding: 16px; font-size:14px; background:linear-gradient(135deg, #a188f8 0%, #ff8da1 100%);" onclick="addSelectedToCart('${p.id}'); closeModal();" ${p.stock <= 0 ? 'disabled' : ''}>
+                                🛒 ${p.stock > 0 ? 'THÊM VÀO GIỎ HÀNG' : 'HẾT HÀNG'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('detail-modal').style.display = 'flex';
+        }
+
+        function selectColorInModal(btnElement, colorName) {
+            // Reset tất cả nút màu sắc trong modal
+            document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('selected'));
+            // Kích hoạt nút hiện tại
+            btnElement.classList.add('selected');
+            currentSelectedColor = colorName;
+        }
+
+        function addSelectedToCart(prodId) {
+            const products = JSON.parse(localStorage.getItem(StorageKey.Products)) || [];
+            const prod = products.find(p => p.id === prodId);
+            if (!prod) return;
+
+            // Kiểm tra giỏ hàng trùng cả ID sản phẩm và màu sắc
+            const cartItem = globalCart.find(item => item.id === prodId && item.color === currentSelectedColor);
+            
+            // Tính tổng số lượng của sản phẩm này đã có trong giỏ hàng để check với kho hàng
+            const totalInCart = globalCart.filter(item => item.id === prodId).reduce((sum, item) => sum + item.quantity, 0);
+
+            if (totalInCart >= prod.stock) return alert("Kho hàng không đủ số lượng máy!");
+
+            if (cartItem) {
+                cartItem.quantity++;
+            } else {
+                globalCart.push({ id: prod.id, name: prod.name, color: currentSelectedColor, quantity: 1 });
+            }
+            renderCart();
+        }
+
+        function updateCartQty(index, delta) {
+            const products = JSON.parse(localStorage.getItem(StorageKey.Products)) || [];
+            const item = globalCart[index];
+            const dbProd = products.find(p => p.id === item.id);
+
+            if (!dbProd) {
+                globalCart.splice(index, 1);
+                alert("Sản phẩm không còn trên hệ thống!");
+                return renderCart();
+            }
+
+            const newQty = item.quantity + delta;
+            if (newQty <= 0) { 
+                globalCart.splice(index, 1); 
+            } else {
+                // Tính tổng số lượng của riêng mặt hàng ID này trong giỏ (loại trừ lượng thay đổi hiện tại của chính nó)
+                const otherItemsQty = globalCart
+                    .filter((c, idx) => c.id === item.id && idx !== index)
+                    .reduce((sum, c) => sum + c.quantity, 0);
+
+                if ((otherItemsQty + newQty) > dbProd.stock) return alert("Vượt quá số lượng máy hiện có tại kho!");
+                item.quantity = newQty;
+            }
+            if(globalCart.length === 0) appliedVoucher = null;
+            renderCart();
+        }
+
+        function renderCart() {
+            const tbody = document.getElementById('cart-table-body');
+            const summaryDiv = document.getElementById('checkout-summary');
+            const products = JSON.parse(localStorage.getItem(StorageKey.Products)) || [];
+
+            if (globalCart.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#b2bec3; padding: 30px 0;">Chưa có sản phẩm nào trong giỏ hàng...</td></tr>`;
+                summaryDiv.innerHTML = "Tổng tiền thanh toán: <span style='font-weight:700;'>0 đ</span>"; return;
+            }
+
+            let rawTotal = 0; let cartHtml = "";
+
+            globalCart.forEach((item, index) => {
+                const dbProd = products.find(p => p.id === item.id);
+                const currentPrice = dbProd ? dbProd.price : 0; 
+                const currentName = dbProd ? dbProd.name : item.name;
+                const lineTotal = currentPrice * item.quantity;
+                rawTotal += lineTotal;
+
+                cartHtml += `
+                <tr>
+                    <td><strong>${currentName}</strong></td>
+                    <td><span class="badge bg-user" style="font-size:12px;">🎨 ${item.color}</span></td>
+                    <td>${currentPrice.toLocaleString('vi-VN')} đ</td>
+                    <td>
+                        <button class="btn-qty" onclick="updateCartQty(${index}, -1)">-</button>
+                        <span style="margin: 0 12px; font-weight:600;">${item.quantity}</span>
+                        <button class="btn-qty" onclick="updateCartQty(${index}, 1)">+</button>
+                    </td>
+                    <td style="color:#a188f8; font-weight:700;">${lineTotal.toLocaleString('vi-VN')} đ</td>
+                    <td><button onclick="globalCart.splice(${index}, 1); if(globalCart.length===0)appliedVoucher=null; renderCart();" class="btn-delete" style="padding:6px 12px; font-size:11px; border-radius:8px;">Xóa</button></td>
+                </tr>`;
+            });
+
+            tbody.innerHTML = cartHtml;
+            let discountValue = appliedVoucher ? appliedVoucher.discount : 0;
+            let finalTotal = Math.max(0, rawTotal - discountValue);
+
+            summaryDiv.innerHTML = `
+                Tạm tính sản phẩm: ${rawTotal.toLocaleString('vi-VN')} đ <br>
+                ${appliedVoucher ? `Mã giảm giá áp dụng: <span style='color:#ff7675;'>-${discountValue.toLocaleString('vi-VN')} đ (${appliedVoucher.code})</span> <br>` : ''}
+                Tổng tiền thanh toán: <span style="color:#ff6b8b; font-size:24px; font-weight:800;">${finalTotal.toLocaleString('vi-VN')} đ</span>
+            `;
+        }
+
+        function applyVoucher() {
+            const codeInput = document.getElementById('coupon-input').value.toUpperCase().trim();
+            if(globalCart.length === 0) return alert("Vui lòng chọn mua sản phẩm trước khi áp mã!");
+            const vouchers = JSON.parse(localStorage.getItem(StorageKey.Vouchers)) || [];
+            const found = vouchers.find(v => v.code === codeInput);
+            
+            if(!found) { alert("Mã giảm giá không hợp lệ!"); appliedVoucher = null; } 
+            else { appliedVoucher = found; alert(`Áp dụng thành công! Giảm ${found.discount.toLocaleString('vi-VN')} đ`); }
+            renderCart();
+        }
+
+        function processCheckout() {
+            if (globalCart.length === 0) return alert("Giỏ hàng rỗng!");
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const paymentMethod = document.getElementById('customer-payment-method').value;
+            
+            if (!name || !phone || !address) return alert("Vui lòng nhập đầy đủ thông tin giao nhận hàng!");
+
+            let products = JSON.parse(localStorage.getItem(StorageKey.Products)) || [];
+            let orders = JSON.parse(localStorage.getItem(StorageKey.Orders)) || [];
+            let checkoutItems = []; 
+
+            // Kiểm tra số lượng tổng kho một lần nữa trước khi chốt đơn
+            for (let uniqueId of [...new Set(globalCart.map(c => c.id))]) {
+                let dbProd = products.find(p => p.id === uniqueId);
+                let totalReq = globalCart.filter(c => c.id === uniqueId).reduce((sum, c) => sum + c.quantity, 0);
+                if (!dbProd || dbProd.stock < totalReq) {
+                    return alert(`Sản phẩm [${dbProd ? dbProd.name : 'Không rõ'}] không đủ số lượng tồn kho máy!`);
+                }
+            }
+
+            // Tiến hành trừ kho và tạo dữ liệu đơn
+            globalCart.forEach(item => {
+                let dbProd = products.find(p => p.id === item.id);
+                dbProd.stock -= item.quantity;
+                checkoutItems.push({ id: dbProd.id, name: `${dbProd.name} (${item.color})`, price: dbProd.price, quantity: item.quantity });
+            });
+
+            let rawTotal = globalCart.reduce((sum, item) => {
+                let p = products.find(prod => prod.id === item.id);
+                return sum + (p ? p.price : 0) * item.quantity;
+            }, 0);
+
+            let finalTotal = Math.max(0, rawTotal - (appliedVoucher ? appliedVoucher.discount : 0));
+            const orderId = 'ORD_' + Date.now().toString().slice(-6); const orderDate = new Date();
+
+            const newOrder = {
+                id: orderId, username: loggedUser ? loggedUser.username : 'guest', customerName: name, phone: phone, address: address, 
+                paymentMethod: paymentMethod, 
+                totalPrice: finalTotal, status: 'Chờ xử lý',
+                dateStr: `${orderDate.toLocaleDateString('vi-VN')} ${orderDate.toLocaleTimeString('vi-VN')}`, items: checkoutItems
+            };
+
+            orders.push(newOrder);
+            localStorage.setItem(StorageKey.Orders, JSON.stringify(orders));
+            localStorage.setItem(StorageKey.Products, JSON.stringify(products));
+
+            if(loggedUser && loggedUser.role === 'Guest') {
+                let guestIds = JSON.parse(localStorage.getItem(StorageKey.GuestOrders)) || [];
+                guestIds.push(orderId); localStorage.setItem(StorageKey.GuestOrders, JSON.stringify(guestIds));
+            }
+
+            globalCart = []; appliedVoucher = null;
+            document.getElementById('coupon-input').value = '';
+            if(loggedUser.role === 'Guest') {
+                document.getElementById('customer-name').value = ''; document.getElementById('customer-phone').value = ''; document.getElementById('customer-address').value = '';
+            }
+            
+            renderCart(); renderShop(); renderProducts(); renderOrders(); calculateDashboard(); renderUserHistory();
+            alert(`🎉 Đặt hàng hoàn tất! Đơn hàng được xử lý qua: ${paymentMethod}.`);
+        }
+
+        // --- LỊCH SỬ ĐƠN HÀNG CỦA KHÁCH ---
+        function renderUserHistory() {
+            if (!loggedUser) return;
+            const orders = JSON.parse(localStorage.getItem(StorageKey.Orders)) || [];
+            let myOrders = [];
+
+            if (loggedUser.role === 'User') { myOrders = orders.filter(o => o.username === loggedUser.username); } 
+            else if (loggedUser.role === 'Guest') {
+                const guestIds = JSON.parse(localStorage.getItem(StorageKey.GuestOrders)) || [];
+                myOrders = orders.filter(o => guestIds.includes(o.id));
+            } else {
+                document.getElementById('history-table-body').innerHTML = `<tr><td colspan="6" style="text-align:center; color:#7f8c8d;">Tài khoản Admin quản trị không lưu lịch sử mua hàng riêng.</td></tr>`;
+                return;
+            }
+
+            const q = document.getElementById('search-history').value.toLowerCase().trim();
+            if(q !== "") {
+                myOrders = myOrders.filter(o => o.id.toLowerCase().includes(q) || o.totalPrice.toString().includes(q) || o.status.toLowerCase().includes(q));
+            }
+
+            const tbody = document.getElementById('history-table-body');
+            if(myOrders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#b2bec3; padding:20px;">Không tìm thấy lịch sử đơn hàng của bạn.</td></tr>`; return;
+            }
+
+            tbody.innerHTML = myOrders.map((o, i) => `
+                <tr>
+                    <td>${i+1}</td><td><span style="font-weight:700; color:#2c3e50;">${o.id}</span></td><td>${o.dateStr}</td>
+                    <td style="color:#ff6b8b; font-weight:700;">${o.totalPrice.toLocaleString('vi-VN')} đ</td><td><span class="badge" style="background:#ffeaa7; color:#d63031;">${o.status}</span></td>
+                    <td><button onclick="viewOrderDetails('${o.id}')" class="btn-info" style="padding:6px 12px; font-size:11px; border-radius:8px;">Chi tiết</button></td>
+                </tr>`).join('');
+        }
+
+        // --- ADMIN CONTROLS ---
+        function calculateDashboard() {
+            const orders = JSON.parse(localStorage.getItem(StorageKey.Orders)) || [];
+            let rev = 0, succ = 0, pend = 0;
+            orders.forEach(o => {
+                if(o.status === 'Đã giao') { rev += o.totalPrice; succ++; }
+                else if(o.status === 'Chờ xử lý') pend++;
+            });
+            document.getElementById('stat-revenue').innerText = rev.toLocaleString('vi-VN') + " đ";
+            document.getElementById('stat-orders-success').innerText = succ;
+            document.getElementById('stat-orders-pending').innerText = pend;
+        }
+
+        function renderProducts() {
+            let products = JSON.parse(localStorage.getItem(StorageKey.Products)) || [];
+            const categories = JSON.parse(localStorage.getItem(StorageKey.Categories)) || [];
+            if(document.getElementById('prod-cat')) {
+                document.getElementById('prod-cat').innerHTML = categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            }
+
+            const q = document.getElementById('search-products').value.toLowerCase().trim();
+            if (q !== "") {
+                products = products.filter(p => p.name.toLowerCase().includes(q) || p.price.toString().includes(q));
+            }
+
+            document.getElementById('product-table-body').innerHTML = products.map(p => {
+                const cat = categories.find(c => c.id === p.catId);
+                const displayImg = p.image || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2250%22 height=%2250%22><rect width=%2250%22 height=%2250%22 fill=%22%23f1f5f9%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-size=%228%22 font-family=%22sans-serif%22>No Img</text></svg>';
+                return `<tr>
+                    <td><img src="${displayImg}" class="prod-img"></td><td><strong>${p.name}</strong></td><td><span style="color:#a188f8; font-weight:600;">${cat ? cat.name : 'Chưa phân loại'}</span></td>
+                    <td style="font-weight:700; color:#ff6b8b;">${p.price.toLocaleString('vi-VN')} đ</td><td><strong>${p.stock}</strong> máy</td>
+                    <td>
+                        <button onclick="editProduct('${p.id}')" class="btn-edit" style="padding:6px 12px; font-size:12px; border-radius:8px;">Sửa</button>
+                        <button onclick="deleteProduct('${p.id}')" class="btn-delete" style="padding:6px 12px; font-size:12px; border-radius:8px;">Xóa</button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function addProduct() {
+            const name = document.getElementById('prod-name').value.trim();
+            const price = parseInt(document.getElementById('prod-price').value);
+            const stock = parseInt(document.getElementById('prod-stock').value) || 0;
+            const image = document.getElementById('prod-img').value.trim();
+            const catId = document.getElementById('prod-cat').value;
+            const description = document.getElementById('prod-desc').value.trim();
+            const colors = document.getElementById('prod-colors').value.trim(); // Lấy Màu sắc mới
+            const cpu = document.getElementById('prod-cpu').value.trim(); // Lấy CPU
+            const ram = document.getElementById('prod-ram').value.trim(); // Lấy RAM
+            const screen = document.getElementById('prod-screen').value.trim(); // Lấy Màn hình
+
+            if(!name || !price) return alert("Vui lòng điền tên và giá bán sản phẩm!");
+
+            let products = JSON.parse(localStorage.getItem(StorageKey.Products)) || [];
+            products.push({ id: 'p_' + Date.now(), name, price, stock, image, catId, description, colors, cpu, ram, screen });
+            localStorage.setItem(StorageKey.Products, JSON.stringify(products));
+            
+            document.getElementById('prod-name').value = ''; document.getElementById('prod-price').value = '';
+            document.getElementById('prod-stock').value = ''; document.getElementById('prod-img').value = '';
+            document.getElementById('prod-desc').value = ''; document.getElementById('prod-colors').value = '';
+            document.getElementById('prod-cpu').value = ''; document.getElementById('prod-ram').value = ''; document.getElementById('prod-screen').value = '';
+            
+            renderProducts(); renderShop(); renderCart();
+        }
+
+        function deleteProduct(id) {
+            if(confirm("Xóa vĩnh viễn sản phẩm này khỏi kho hàng?")) {
+                let products = JSON.parse(localStorage.getItem(StorageKey.Products)) || [];
+                products = products.filter(p => p.id !== id); localStorage.setItem(StorageKey.Products, JSON.stringify(products));
+                renderProducts(); renderShop(); renderCart();
+            }
+        }
+
+        function editProduct(id) {
+            let products = JSON.parse(localStorage.getItem(StorageKey.Products)) || [];
+            let p = products.find(prod => prod.id === id); if(!p) return;
+            let n = prompt("Tên sản phẩm mới:", p.name);
+            let g = prompt("Giá mới (đ):", p.price);
+            let k = prompt("Số lượng kho mới:", p.stock);
+            let img = prompt("URL hình ảnh mới:", p.image || '');
+            let clr = prompt("Danh sách màu sắc mới (Cách nhau bằng dấu phẩy):", p.colors || '');
+            let chip = prompt("Thông số CPU mới:", p.cpu || '');
+            let memory = prompt("Thông số Memory/RAM mới:", p.ram || '');
+            let scr = prompt("Thông số Màn hình hiển thị mới:", p.screen || '');
+            let desc = prompt("Mô tả sản phẩm mới:", p.description || '');
+            
+            if(n) p.name = n; 
+            if(g) p.price = parseInt(g); 
+            if(k) p.stock = parseInt(k);
+            if(img !== null) p.image = img.trim();
+            if(clr !== null) p.colors = clr.trim();
+            if(chip !== null) p.cpu = chip.trim();
+            if(memory !== null) p.ram = memory.trim();
+            if(scr !== null) p.screen = scr.trim();
+            if(desc !== null) p.description = desc.trim();
+            
+            localStorage.setItem(StorageKey.Products, JSON.stringify(products));
+            renderProducts(); renderShop(); renderCart();
+        }
+
+        function renderCategories() {
+            let categories = JSON.parse(localStorage.getItem(StorageKey.Categories)) || [];
+
+            const q = document.getElementById('search-categories').value.toLowerCase().trim();
+            if (q !== "") {
+                categories = categories.filter(c => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q));
+            }
+
+            document.getElementById('category-table-body').innerHTML = categories.map((c, i) => `
+                <tr><td>${i+1}</td><td>${c.id}</td><td><strong>${c.name}</strong></td>
+                <td>
+                    <button onclick="editCategory('${c.id}')" class="btn-edit" style="padding:6px 12px; font-size:12px; border-radius:8px;">Sửa</button>
+                    <button onclick="deleteCategory('${c.id}')" class="btn-delete" style="padding:6px 12px; font-size:12px; border-radius:8px;">Xóa</button>
+                </td></tr>`).join('');
+        }
+
+        function addCategory() {
+            const name = document.getElementById('cat-name').value.trim(); if(!name) return alert("Chưa nhập tên danh mục!");
+            let categories = JSON.parse(localStorage.getItem(StorageKey.Categories)) || [];
+            categories.push({ id: 'cat_' + Date.now(), name }); localStorage.setItem(StorageKey.Categories, JSON.stringify(categories));
+            document.getElementById('cat-name').value = ''; renderCategories(); renderProducts(); renderShop();
+        }
+
+        function deleteCategory(id) {
+            if(confirm("Xóa danh mục có thể ảnh hưởng đến sản phẩm liên kết!")) {
+                let categories = JSON.parse(localStorage.getItem(StorageKey.Categories)) || [];
+                categories = categories.filter(c => c.id !== id); localStorage.setItem(StorageKey.Categories, JSON.stringify(categories));
+                renderCategories(); renderProducts(); renderShop();
+            }
+        }
+
+        function editCategory(id) {
+            let categories = JSON.parse(localStorage.getItem(StorageKey.Categories)) || [];
+            let c = categories.find(cat => cat.id === id);
+            if(c) { let n = prompt("Tên danh mục mới:", c.name); if(n) { c.name = n; localStorage.setItem(StorageKey.Categories, JSON.stringify(categories)); renderCategories(); renderProducts(); renderShop(); } }
+        }
+
+        function renderOrders() {
+            let orders = JSON.parse(localStorage.getItem(StorageKey.Orders)) || [];
+            const filterStatus = document.getElementById('filter-order-status').value;
+            orders = orders.filter(o => filterStatus === "" || o.status === filterStatus);
+
+            const q = document.getElementById('search-orders').value.toLowerCase().trim();
+            if (q !== "") {
+                orders = orders.filter(o => o.id.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q) || o.phone.includes(q) || o.address.toLowerCase().includes(q));
+            }
+
+            document.getElementById('order-table-body').innerHTML = orders.map((o, i) => `
+                <tr>
+                    <td>${i+1}</td><td>${o.id}</td><td><strong>${o.customerName}</strong></td><td style="color:#00b894; font-weight:700;">${o.totalPrice.toLocaleString('vi-VN')} đ</td>
+                    <td>
+                        <select onchange="updateOrderStatus('${o.id}', this.value)" style="padding:6px; border-radius:10px;">
+                            <option value="Chờ xử lý" ${o.status==='Chờ xử lý'?'selected':''}>Chờ xử lý</option>
+                            <option value="Đang giao" ${o.status==='Đang giao'?'selected':''}>Đang giao</option>
+                            <option value="Đã giao" ${o.status==='Đã giao'?'selected':''}>Đã giao</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button onclick="viewOrderDetails('${o.id}')" class="btn-info" style="padding:6px 12px; font-size:12px; border-radius:8px;">Chi tiết</button>
+                        <button onclick="deleteOrder('${o.id}')" class="btn-delete" style="padding:6px 12px; font-size:12px; border-radius:8px;">Hủy</button>
+                    </td>
+                </tr>`).join('');
+        }
+
+        function updateOrderStatus(id, status) {
+            let orders = JSON.parse(localStorage.getItem(StorageKey.Orders)) || [];
+            let o = orders.find(ord => ord.id === id);
+            if(o) { o.status = status; localStorage.setItem(StorageKey.Orders, JSON.stringify(orders)); calculateDashboard(); renderUserHistory(); }
+        }
+
+        function viewOrderDetails(id) {
+            const orders = JSON.parse(localStorage.getItem(StorageKey.Orders)) || [];
+            const o = orders.find(ord => ord.id === id); if (!o) return;
+
+            let statusColor = o.status === "Chờ xử lý" ? "#f59e0b" : (o.status === "Đang giao" ? "#3b82f6" : "#10b981");
+            const modalContent = document.getElementById('modal-main-content');
+
+            modalContent.innerHTML = `
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <div class="invoice-header">
+                    <h2 style="font-weight: 800; color: #1e293b; margin-bottom: 5px;">HÓA ĐƠN ĐIỆN TỬ</h2>
+                    <p style="font-size: 13px; color: #94a3b8;">Thời gian đặt hàng: ${o.dateStr}</p>
+                </div>
+                <div class="invoice-grid">
+                    <div class="invoice-col">
+                        <p style="margin-bottom:8px; font-weight:700; font-size:12px; color:#64748b;">THÔNG TIN KHÁCH HÀNG</p>
+                        <p>Mã hóa đơn: <strong>${o.id}</strong></p><p>Người nhận: <strong>${o.customerName}</strong></p><p>Điện thoại: <strong>${o.phone}</strong></p><p>Địa chỉ: <span>${o.address}</span></p>
+                    </div>
+                    <div class="invoice-col" style="border-left: 2px dashed #e2e8f0; padding-left: 25px;">
+                        <p style="margin-bottom:8px; font-weight:700; font-size:12px; color:#64748b;">VẬN CHUYỂN & THANH TOÁN</p>
+                        <p>Phương thức: <strong style="color:#0984e3;">${o.paymentMethod || 'Tiền mặt (COD)'}</strong></p>
+                        <p>Trạng thái đơn: <span style="background: ${statusColor}; color: white; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;">${o.status}</span></p>
+                        <p style="margin-top: 10px; font-size: 16px;">Tổng hoá đơn: <strong style="color: #ff6b8b; font-size: 20px;">${o.totalPrice.toLocaleString('vi-VN')} đ</strong></p>
+                    </div>
+                </div>
+                <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">DANH SÁCH SẢN PHẨM PHÂN PHỐI</h4>
+                <table style="width:100%; border-spacing: 0;">
+                    <thead>
+                        <tr style="background: #f1f5f9;">
+                            <th style="padding: 12px; color: #7f8c8d;">Tên sản phẩm & Màu sắc</th>
+                            <th style="padding: 12px; text-align: center; color: #7f8c8d;">Đơn giá</th>
+                            <th style="padding: 12px; text-align: center; color: #7f8c8d;">SL</th>
+                            <th style="padding: 12px; text-align: right; color: #7f8c8d;">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${o.items.map(item => `
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #f1f5f9;"><strong>${item.name}</strong></td>
+                                <td style="padding: 12px; text-align: center; border-bottom: 1px solid #f1f5f9;">${item.price.toLocaleString('vi-VN')} đ</td>
+                                <td style="padding: 12px; text-align: center; border-bottom: 1px solid #f1f5f9; font-weight: 700;">${item.quantity}</td>
+                                <td style="padding: 12px; text-align: right; border-bottom: 1px solid #f1f5f9; color: #a188f8; font-weight: 700;">${(item.price * item.quantity).toLocaleString('vi-VN')} đ</td>
+                            </tr>`).join('')}
+                    </tbody>
+                </table>
+                <div style="text-align: right; margin-top: 30px; border-top: 1px solid #edf2f7; padding-top: 20px;">
+                    <button class="btn-info" style="padding: 12px 24px;" onclick="window.print()">🖨 IN HÓA ĐƠN (PDF)</button>
+                </div>
+            `;
+            document.getElementById('detail-modal').style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('detail-modal').style.display = 'none'; }
+        
+        function deleteOrder(id) {
+            if(confirm("Hủy đơn hàng này?")) {
+                let orders = JSON.parse(localStorage.getItem(StorageKey.Orders)) || [];
+                orders = orders.filter(o => o.id !== id); localStorage.setItem(StorageKey.Orders, JSON.stringify(orders));
+                renderOrders(); calculateDashboard(); renderUserHistory();
+            }
+        }
+
+        function renderVouchers() {
+            let vouchers = JSON.parse(localStorage.getItem(StorageKey.Vouchers)) || [];
+
+            const q = document.getElementById('search-vouchers').value.toLowerCase().trim();
+            if (q !== "") {
+                vouchers = vouchers.filter(v => v.code.toLowerCase().includes(q) || v.discount.toString().includes(q));
+            }
+
+            document.getElementById('voucher-table-body').innerHTML = vouchers.map((v, i) => `
+                <tr><td>${i+1}</td><td><span class="badge" style="background:var(--primary-gradient); color:white;">${v.code}</span></td><td>-${v.discount.toLocaleString('vi-VN')} đ</td>
+                <td><button onclick="deleteVoucher(${i})" class="btn-delete" style="padding:6px 12px; font-size:11px; border-radius:8px;">Xóa</button></td></tr>`).join('');
+        }
+        function addVoucher() {
+            const code = document.getElementById('v-code').value.toUpperCase().trim(); const discount = parseInt(document.getElementById('v-discount').value);
+            if(!code || !discount) return;
+            let vouchers = JSON.parse(localStorage.getItem(StorageKey.Vouchers)) || []; vouchers.push({ code, discount });
+            localStorage.setItem(StorageKey.Vouchers, JSON.stringify(vouchers)); renderVouchers();
+            document.getElementById('v-code').value = ''; document.getElementById('v-discount').value = '';
+        }
+        function deleteVoucher(i) {
+            let vouchers = JSON.parse(localStorage.getItem(StorageKey.Vouchers)) || []; vouchers.splice(i,1);
+            localStorage.setItem(StorageKey.Vouchers, JSON.stringify(vouchers)); renderVouchers();
+        }
+
+        function renderUsers() {
+            let users = JSON.parse(localStorage.getItem(StorageKey.Users)) || [];
+
+            const q = document.getElementById('search-users').value.toLowerCase().trim();
+            if (q !== "") {
+                users = users.filter(u => u.username.toLowerCase().includes(q) || u.fullName.toLowerCase().includes(q) || u.role.toLowerCase().includes(q));
+            }
+
+            document.getElementById('user-table-body').innerHTML = users.map((u, i) => `
+                <tr><td>${i+1}</td><td>${u.username}</td><td><strong>${u.fullName}</strong></td><td><span class="badge ${u.role==='Admin'?'bg-admin':'bg-user'}">${u.role}</span></td>
+                <td>${u.username==='admin'?'<i>Gốc</i>':`<button onclick="deleteUser('${u.username}')" class="btn-delete" style="padding:6px 12px; font-size:11px; border-radius:8px;">Xóa</button>`}</td></tr>`).join('');
+        }
+        function addUser() {
+            const user = document.getElementById('user-user').value.trim(); const pass = document.getElementById('user-pass').value.trim();
+            const name = document.getElementById('user-name').value.trim(); const role = document.getElementById('user-role').value;
+            if(!user || !pass) return;
+            let users = JSON.parse(localStorage.getItem(StorageKey.Users)) || []; if(users.some(u=>u.username===user)) return alert("Tài khoản đã tồn tại!");
+            users.push({ username: user, password: pass, fullName: name, role, phone: '', address: '' }); 
+            localStorage.setItem(StorageKey.Users, JSON.stringify(users)); renderUsers();
+            document.getElementById('user-user').value = ''; document.getElementById('user-pass').value = ''; document.getElementById('user-name').value = '';
+        }
+        function deleteUser(username) {
+            let users = JSON.parse(localStorage.getItem(StorageKey.Users)) || [];
+            users = users.filter(u => u.username !== username); localStorage.setItem(StorageKey.Users, JSON.stringify(users)); renderUsers();
+        }
+
+        window.onload = function() {
+            initDefaultData(); renderShop(); renderCart(); renderProducts(); renderCategories(); renderOrders(); renderVouchers(); renderUsers(); calculateDashboard();
+            document.getElementById('app-layout').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

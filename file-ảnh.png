@@ -1,0 +1,14 @@
+const multer = require('multer');
+const path = require('path');
+
+// Cấu hình nơi lưu trữ file ảnh được upload lên server
+const storage = multer.diskStorage({
+    destination: './public/uploads/',
+    filename: function (req, file, cb) {
+        cb(null, 'prod-' + Date.now() + path.extname(file.originalname));
+    }
+});
+const upload = multer({ storage: storage });
+
+// API Thêm sản phẩm kèm theo upload ảnh (Admin)
+// router.post('/admin/product', verifyToken, isAdmin, upload.single('image'), adminController.addProduct);

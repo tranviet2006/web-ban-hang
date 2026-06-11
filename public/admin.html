@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartStore - Quản Trị Hệ Thống Toàn Diện</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; display: flex; background: #f0f2f5; }
+        .sidebar { width: 260px; background: #2c3e50; color: white; min-height: 100vh; padding: 20px; box-sizing: border-box; }
+        .menu-item { padding: 12px 15px; margin: 8px 0; border-radius: 6px; cursor: pointer; background: #34495e; transition: 0.3s; font-weight: 500; }
+        .menu-item:hover, .menu-item.active { background: #3498db; }
+        .main-content { flex: 1; padding: 30px; box-sizing: border-box; }
+        .tab-panel { display: none; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .tab-panel.active { display: block; }
+        .card-dash { display: inline-block; min-width: 220px; padding: 20px; margin-right: 20px; background: #fff; border-left: 5px solid #3498db; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; }
+        th, td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        th { background-color: #f8fafc; color: #64748b; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 6px; }
+        .btn-submit { background: #2ecc71; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-action { padding: 5px 10px; border: none; color: white; border-radius: 4px; cursor: pointer; font-weight: bold; margin-right: 5px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2 style="text-align:center; margin-bottom:30px;">🛠️ Quản Trị Hệ Thống</h2>
+        <div class="menu-item active" onclick="switchTab(this, 'revenue')">📊 Thống Kê Chung</div>
+        <div class="menu-item" onclick="switchTab(this, 'categories')">📁 Quản Lý Danh Mục</div>
+        <div class="menu-item" onclick="switchTab(this, 'products')">📦 Quản Lý Kho Hàng</div>
+        <div class="menu-item" onclick="switchTab(this, 'orders')">📑 Xử Lý Đơn Hàng</div>
+        <div class="menu-item" onclick="switchTab(this, 'customers')">👥 Khách Hàng & Đánh giá</div>
+        <a href="/index.html" style="color:#3498db; text-decoration:none; display:block; margin-top:40px; text-align:center; font-weight:bold;">➔ Quay Về Cửa Hàng</a>
+    </div>
+
+    <div class="main-content">
+        <div id="revenue" class="tab-panel active">
+            <h2>📊 Báo Cáo Kinh Doanh</h2>
+            <div class="card-dash"><p style="color:#888; margin:0;">Tổng doanh thu hệ thống</p><h3 id="revenue-sum" style="font-size:26px; margin:10px 0 0 0; color:#2ecc71;">0đ</h3></div>
+            <div class="card-dash" style="border-left-color: #e67e22;"><p style="color:#888; margin:0;">Số lượng đơn hàng</p><h3 id="orders-count" style="font-size:26px; margin:10px 0 0 0; color:#e67e22;">0 Đơn</h3></div>
+            <div class="card-dash" style="border-left-color: #9b59b6;"><p style="color:#888; margin:0;">Thành viên đăng ký</p><h3 id="cust-count" style="font-size:26px; margin:10px 0 0 0; color:#9b59b6;">0 Người</h3></div>
+        </div>
+
+        <div id="categories" class="tab-panel">
+            <h2>📁 Quản Lý Nhóm Danh Mục</h2>
+            <div style="background:#f8fafc; padding:20px; border-radius:8px; margin-bottom:20px;">
+                <div class="form-group"><input type="text" id="c-name" placeholder="Nhập tên danh mục mới (Ví dụ: Điện thoại, Phụ kiện)"></div>
+                <button class="btn-submit" onclick="addCategory()">Tạo Danh Mục</button>
+            </div>
+            <table><thead><tr><th>Mã ID</th><th>Tên nhóm hàng</th><th>Hành động</th></tr></thead><tbody id="admin-cat-table"></tbody></table>
+        </div>
+
+        <div id="products" class="tab-panel">
+            <h2>📦 Thiết Lập Kho Sản Phẩm</h2>
+            <div style="background:#f8fafc; padding:20px; border-radius:8px; margin-bottom:20px;">
+                <div class="form-group"><label>Tên sản phẩm:</label><input type="text" id="p-name"></div>
+                <div class="form-group"><label>Giá tiền (VNĐ):</label><input type="number" id="p-price" value="0"></div>
+                <div class="form-group"><label>Số lượng nhập kho:</label><input type="number" id="p-stock" value="10"></div>
+                <div class="form-group"><label>Đường dẫn hình ảnh (URL):</label><input type="text" id="p-image" placeholder="Dán link ảnh từ mạng vào đây"></div>
+                <div class="form-group"><label>Thuộc nhóm danh mục:</label><select id="p-cat-select"></select></div>
+                <button class="btn-submit" onclick="addProduct()">Thêm Mặt Hàng</button>
+            </div>
+            <table><thead><tr><th>Ảnh</th><th>Tên mặt hàng</th><th>Giá bán</th><th>Tồn kho</th><th>Hành động</th></tr></thead><tbody id="admin-product-table"></tbody></table>
+        </div>
+
+        <div id="orders" class="tab-panel">
+            <h2>📑 Danh Sách Quản Lý Đơn Hàng Toàn Hệ Thống</h2>
+            <table><thead><tr><th>Khách hàng</th><th>Chi tiết sản phẩm</th><th>Tổng tiền</th><th>Trạng thái</th><th>Hành động xử lý</th></tr></thead><tbody id="admin-order-table"></tbody></table>
+        </div>
+
+        <div id="customers" class="tab-panel">
+            <h2>👥 Khách Hàng Đăng Ký Hệ Thống</h2>
+            <table style="margin-bottom:40px;"><thead><tr><th>Tên tài khoản</th><th>Họ và tên</th></tr></thead><tbody id="admin-user-table"></tbody></table>
+            <h2>💬 Ý Kiến Phản Hồi Từ Người Mua</h2>
+            <div id="admin-review-box" style="background:#f8fafc; padding:15px; border-radius:8px;"></div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(el, tabId) {
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(t => t.classList.remove('active'));
+            el.classList.add('active'); document.getElementById(tabId).classList.add('active'); loadData(tabId);
+        }
+
+        async function loadData(tabId) {
+            if(tabId === 'revenue') {
+                const res = await fetch('/api/admin/stats'); const d = await res.json();
+                document.getElementById('revenue-sum').innerText = (d.totalRevenue || 0).toLocaleString() + "đ";
+                document.getElementById('orders-count').innerText = d.totalOrders + " Đơn";
+                document.getElementById('cust-count').innerText = d.totalCustomers + " Người";
+            }
+            else if(tabId === 'categories') {
+                const res = await fetch('/api/categories'); const d = await res.json();
+                document.getElementById('admin-cat-table').innerHTML = (d.categories || []).map(c => `<tr><td>${c._id}</td><td>${c.name}</td><td><button class="btn-action" style="background:#e74c3c;" onclick="deleteCategory('${c._id}')">Xóa</button></td></tr>`).join("");
+            }
+            else if(tabId === 'products') {
+                let resCat = await fetch('/api/categories'); let dCat = await resCat.json();
+                document.getElementById('p-cat-select').innerHTML = (dCat.categories || []).map(c => `<option value="${c._id}">${c.name}</option>`).join("");
+                let resProd = await fetch('/api/products'); let dProd = await resProd.json();
+                document.getElementById('admin-product-table').innerHTML = (dProd.products || []).map(p => `<tr><td><img src="${p.image}" style="width:50px; height:50px; object-fit:cover; border-radius:4px;"></td><td>${p.name}</td><td>${p.price.toLocaleString()}đ</td><td>${p.stock}</td><td><button class="btn-action" style="background:#e74c3c;" onclick="deleteProduct('${p._id}')">Xóa</button></td></tr>`).join("");
+            }
+            else if(tabId === 'orders') {
+                const res = await fetch('/api/admin/orders'); const d = await res.json();
+                document.getElementById('admin-order-table').innerHTML = (d.orders || []).map(o => `<tr><td>${o.customer}</td><td>${o.items.map(i => `${i.name} (x${i.quantity})`).join(", ")}</td><td>${o.total.toLocaleString()}đ</td><td style="color:#e67e22;font-weight:bold;">${o.status}</td><td><button class="btn-action" style="background:#3498db;" onclick="changeStatus('${o._id}', 'Đang giao')">Giao</button><button class="btn-action" style="background:#2ecc71;" onclick="changeStatus('${o._id}', 'Đã giao')">Đã nhận</button></td></tr>`).join("");
+            }
+            else if(tabId === 'customers') {
+                const resUser = await fetch('/api/admin/customers'); const dUser = await resUser.json();
+                document.getElementById('admin-user-table').innerHTML = (dUser.customers || []).map(u => `<tr><td>${u.username}</td><td>${u.fullName || 'Chưa cập nhật'}</td></tr>`).join("");
+                const resRev = await fetch('/api/admin/reviews'); const dRev = await resRev.json();
+                document.getElementById('admin-review-box').innerHTML = (dRev.reviews || []).map(r => `<div style="border-bottom:1px solid #ddd; padding:10px 0;"><b>${r.customer}:</b> <span style="color:gold;">★★★★★</span><br>"${r.review.comment}"</div>`).join("");
+            }
+        }
+
+        async function addCategory() {
+            const name = document.getElementById('c-name').value; if(!name) return;
+            await fetch('/api/admin/category', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ name }) });
+            document.getElementById('c-name').value = ''; loadData('categories');
+        }
+        async function deleteCategory(id) { await fetch('/api/admin/category/' + id, { method: 'DELETE' }); loadData('categories'); }
+
+        async function addProduct() {
+            const body = { name: document.getElementById('p-name').value, price: document.getElementById('p-price').value, stock: document.getElementById('p-stock').value, image: document.getElementById('p-image').value, categoryId: document.getElementById('p-cat-select').value };
+            await fetch('/api/admin/product', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+            loadData('products');
+        }
+        async function deleteProduct(id) { await fetch('/api/admin/product/' + id, { method: 'DELETE' }); loadData('products'); }
+        async function changeStatus(orderId, status) { await fetch('/api/admin/order-status', { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({orderId, status}) }); loadData('orders'); }
+
+        loadData('revenue');
+    </script>
+</body>
+</html>
